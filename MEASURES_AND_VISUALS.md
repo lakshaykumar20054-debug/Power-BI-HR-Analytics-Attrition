@@ -1,16 +1,16 @@
 # HR Analytics — Power BI Build Guide
 
-Import `hr_employee_data.csv` and name the table `Data`. Load `PowerQuery/TransformData.pq` for basic type conversion and trimming. Paste measures from `measures.dax` as individual measures.
+Run `python prepare_data.py` to download the published IBM HR Analytics practice benchmark to `data/WA_Fn-UseC_-HR-Employee-Attrition.csv`. The 30-row `hr_employee_data.csv` is a synthetic template and is not the final analysis source.
+
+In Power BI Desktop, use `PowerQuery/TransformData.pq` after updating its local path. Name the table `Employees`. Use measures in `measures.dax`, which reference the original IBM benchmark fields.
 
 ## Suggested report pages
-1. **Workforce Overview:** Employee Count, Attrition Count, Attrition Rate, department distribution.
-2. **Attrition Analysis:** Attrition by Department and Job_Role, tenure bands, age bands.
-3. **Employee Profile:** Average Age, Average Tenure, Monthly Income and Job Satisfaction.
+1. **Workforce Overview:** Headcount, Attrition Count, Attrition Rate and department mix.
+2. **Attrition Analysis:** Attrition by Department, JobRole, OverTime and tenure.
+3. **Employee Profile:** Age, YearsAtCompany, MonthlyIncome and JobSatisfaction.
 
 ## Visuals and slicers
-Use KPI cards, a department bar chart, a tenure distribution chart and a matrix by Department and Job_Role. Add slicers for Department, Gender and Job_Role. Use a Date table only if date fields are added later.
+Use KPI cards, department and job-role bar charts, overtime split, tenure distribution and satisfaction matrix. Add slicers for Department, Gender, JobRole and OverTime.
 
-## Validation
-Confirm Attrition values are coded as Yes/No before using the Attrition Count measure. Validate all percentages using row counts. Synthetic data is for learning only and must not be used to make real employment decisions.
-
-The HTML/CSS page is a portfolio preview. The native PBIX must be created and saved in Power BI Desktop.
+## Limitations
+The IBM dataset is fictional/simulated and not actual IBM workforce data. It has no hire/exit dates, so do not create monthly trends or forecasts. The income fields have no documented currency; avoid currency symbols. Do not use this dataset for real employment decisions.
