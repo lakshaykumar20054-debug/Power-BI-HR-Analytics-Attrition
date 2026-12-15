@@ -1,0 +1,35 @@
+name: Prepare HR analytics dataset
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download published benchmark CSV
+        run: python prepare_data.py
+      - name: Verify expected dataset dimensions
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          p = Path("data/WA_Fn-UseC_-HR-Employee-Attrition.csv")
+          with p.open(newline="", encoding="utf-8-sig") as f:
+              rows = list(csv.reader(f))
+          assert len(rows) == 1471, f"Expected header + 1470 records; got {len(rows)} lines"
+          assert len(rows[0]) == 35, f"Expected 35 columns; got {len(rows[0])}"
+          print(f"Verified {len(rows)-1:,} records and {len(rows[0])} columns")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ibm-hr-analytics-source-csv
+          path: data/WA_Fn-UseC_-HR-Employee-Attrition.csv
