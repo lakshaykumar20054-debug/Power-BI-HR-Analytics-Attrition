@@ -1,28 +1,23 @@
 # HR Analytics & Employee Attrition (Power BI)
 
-**Tools:** Power BI Desktop, Power Query and DAX.
+**Tools:** Power BI Desktop, Power Query, DAX.
 
 ## Dataset and integrity
-The project uses the published **IBM HR Analytics Employee Attrition & Performance** benchmark (1,470 records, 35 columns). It is a fictional/simulated analytics dataset, not actual IBM employee records or real workforce data.
+Published IBM HR Analytics Employee Attrition & Performance benchmark: 1,470 rows and 35 columns. This is a fictional/simulated benchmark, not actual IBM employee records or real workforce data. Original dataset attribution: https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset.
 
-Run `python prepare_data.py` to download the published CSV from a public GitHub mirror of the Kaggle dataset. The Kaggle dataset page is the dataset attribution/source page:
-https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
-The mirror is only a retrieval endpoint; keep attribution to the original dataset publisher and review the dataset terms before redistribution.
+The verified CSV is prepared by prepare_data.py and published by GitHub Actions at data/WA_Fn-UseC_-HR-Employee-Attrition.csv. Review the original dataset terms before redistribution.
 
-## Prepare data
-```bash
-python prepare_data.py
-``
-In Power BI Desktop, use `PowerQuery/TransformData.pq` after updating its local file path. Name the loaded table `Employees`. Measures in `measures.dax` use the original IBM field names.
+## Power BI setup
+Import the CSV and name the table Employees. Use PowerQuery/TransformData.pq and measures.dax.
 
-## Analysis
-- Headcount and attrition rate
-- Attrition by department and job role
-- Overtime, tenure, income and satisfaction patterns
-- Work-life balance and employee profile
+## Report pages
+1. Workforce overview — headcount, attrition count and rate.
+2. Attrition drivers — department, job role, overtime and business travel.
+3. Employee profile — age, tenure, income and satisfaction.
+4. Retention view — work-life balance, job involvement and environment satisfaction.
 
-## Important limitations
-The source has no hire/exit dates, so do not invent monthly attrition trends or forecasts. Income fields have no documented currency symbol; display them as numeric units. This dataset is fictional and must not be used for real employment decisions.
+## Limitations
+The dataset has no hire or exit dates; do not invent monthly attrition trends or forecasts. Income has no documented currency symbol. The fictional benchmark must not be used for real employment decisions.
 
-## Report status
-The repository contains the source download script, Power Query, DAX and report plan. A finished `.pbix` and verified screenshots are **not included yet**.
+## Delivery status
+Verified source CSV, Power Query, DAX and report plan are included. A native PBIX still needs to be assembled and saved in Power BI Desktop.
