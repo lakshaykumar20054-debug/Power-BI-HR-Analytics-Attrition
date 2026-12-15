@@ -7,11 +7,16 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   prepare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -29,6 +34,12 @@ jobs:
           assert len(rows[0]) == 35, f"Expected 35 columns; got {len(rows[0])}"
           print(f"Verified {len(rows)-1:,} records and {len(rows[0])} columns")
           PY
+      - name: Publish benchmark CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/WA_Fn-UseC_-HR-Employee-Attrition.csv
+          git diff --cached --quiet || (git commit -m "Publish verified HR attrition benchmark CSV" && git push)
       - uses: actions/upload-artifact@v4
         with:
           name: ibm-hr-analytics-source-csv
