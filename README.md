@@ -3,19 +3,26 @@
 **Tools:** Power BI Desktop, Power Query and DAX.
 
 ## Dataset and integrity
-The tracked `hr_employee_data.csv` is a small **synthetic practice dataset created for this repository**. It is not the IBM HR Analytics dataset and does not represent real employees or an actual company. Use it only to test Power BI transformations and visuals.
+The project uses the published **IBM HR Analytics Employee Attrition & Performance** benchmark (1,470 records, 35 columns). It is a fictional/simulated analytics dataset, not actual IBM employee records or real workforce data.
 
-For a more substantial published benchmark, the IBM HR Analytics Employee Attrition & Performance dataset is available from its public Kaggle dataset page:
+Run `python prepare_data.py` to download the published CSV from a public GitHub mirror of the Kaggle dataset. The Kaggle dataset page is the dataset attribution/source page:
 https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
-That IBM dataset is also fictional/simulated, not real employee records. Download it separately, retain its attribution and use its actual column names; the repository's small CSV and starter measures do not automatically match it.
+The mirror is only a retrieval endpoint; keep attribution to the original dataset publisher and review the dataset terms before redistribution.
+
+## Prepare data
+```bash
+python prepare_data.py
+``
+In Power BI Desktop, use `PowerQuery/TransformData.pq` after updating its local file path. Name the loaded table `Employees`. Measures in `measures.dax` use the original IBM field names.
 
 ## Analysis
 - Headcount and attrition rate
 - Attrition by department and job role
-- Tenure, income and job satisfaction
-- Demographic and overtime patterns where the selected dataset contains those fields
+- Overtime, tenure, income and satisfaction patterns
+- Work-life balance and employee profile
 
-See `MEASURES_AND_VISUALS.md` and `project_artifacts/HR_Analytics_Measures.dax`.
+## Important limitations
+The source has no hire/exit dates, so do not invent monthly attrition trends or forecasts. Income fields have no documented currency symbol; display them as numeric units. This dataset is fictional and must not be used for real employment decisions.
 
 ## Report status
-A report plan, starter CSV, Power Query and DAX are included. A finished `.pbix` and verified screenshots are **not included yet**. Validate measures against the selected dataset before building the final report.
+The repository contains the source download script, Power Query, DAX and report plan. A finished `.pbix` and verified screenshots are **not included yet**.
