@@ -2,7 +2,7 @@
 // Replace the local file path with the path on your computer.
 let
     Source = Csv.Document(
-        File.Contents("C:\\REPLACE\\WITH\\REPOSITORY\\data\\WA_Fn-UseC_-HR-Employee-Attrition.csv"),
+        File.Contents("C:\REPLACE\WITH\REPOSITORY\data\WA_Fn-UseC_-HR-Employee-Attrition.csv"),
         [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
     ),
     Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
