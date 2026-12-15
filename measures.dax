@@ -1,10 +1,10 @@
-// Starter measures for the repository's synthetic sample table: Data.
-Employee Count = DISTINCTCOUNT(Data[Employee_ID])
-Attrition Count = CALCULATE([Employee Count], Data[Attrition] = "Yes")
-Attrition Rate = DIVIDE([Attrition Count], [Employee Count], 0)
-Active Employees = [Employee Count] - [Attrition Count]
-Average Age = AVERAGE(Data[Age])
-Average Tenure = AVERAGE(Data[Years_At_Company])
-Average Monthly Income = AVERAGE(Data[Monthly_Income])
-Average Job Satisfaction = AVERAGE(Data[Job_Satisfaction])
-// These measures match hr_employee_data.csv only. The IBM benchmark has different field names.
+// Table name: Employees. Measures use original IBM HR benchmark field names.
+Headcount = DISTINCTCOUNT(Employees[EmployeeNumber])
+Attrition Count = CALCULATE([Headcount], Employees[Attrition] = "Yes")
+Attrition Rate = DIVIDE([Attrition Count], [Headcount], 0)
+Active Employees = [Headcount] - [Attrition Count]
+Average Age = AVERAGE(Employees[Age])
+Average Tenure = AVERAGE(Employees[YearsAtCompany])
+Average Monthly Income = AVERAGE(Employees[MonthlyIncome])
+Average Job Satisfaction = AVERAGE(Employees[JobSatisfaction])
+Overtime Employees = CALCULATE([Headcount], Employees[OverTime] = "Yes")
