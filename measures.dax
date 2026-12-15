@@ -1,0 +1,2 @@
+Total Records = COUNTROWS(Data)
+Distinct Items = DISTINCTCOUNT(Data[Employee_ID])
