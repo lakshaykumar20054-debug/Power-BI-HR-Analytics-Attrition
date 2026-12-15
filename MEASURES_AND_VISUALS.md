@@ -1,18 +1,16 @@
-# Power BI measures
+# HR Analytics — Power BI Build Guide
 
-Create a table named `hr_employee_data` after importing the CSV. Rename the table to `Data` or adjust the table name in these measures.
+Import `hr_employee_data.csv` and name the table `Data`. Load `PowerQuery/TransformData.pq` for basic type conversion and trimming. Paste measures from `measures.dax` as individual measures.
 
-```dax
-Total Records = COUNTROWS(Data)
-Distinct IDs = DISTINCTCOUNT(Data[Employee_ID])
-```
+## Suggested report pages
+1. **Workforce Overview:** Employee Count, Attrition Count, Attrition Rate, department distribution.
+2. **Attrition Analysis:** Attrition by Department and Job_Role, tenure bands, age bands.
+3. **Employee Profile:** Average Age, Average Tenure, Monthly Income and Job Satisfaction.
 
-## Suggested visuals
-- KPI cards for total records and relevant averages/rates.
-- Column chart by department/category.
-- Line chart by month (create a proper Date table for a full model).
-- Slicers for department, category, date and segment where relevant.
-- Detail table for drill-through.
+## Visuals and slicers
+Use KPI cards, a department bar chart, a tenure distribution chart and a matrix by Department and Job_Role. Add slicers for Department, Gender and Job_Role. Use a Date table only if date fields are added later.
 
-## Modeling notes
-Set date and numeric data types correctly. Use a star schema and a dedicated Date table for a production-quality report. Validate all percentages against the underlying row counts.
+## Validation
+Confirm Attrition values are coded as Yes/No before using the Attrition Count measure. Validate all percentages using row counts. Synthetic data is for learning only and must not be used to make real employment decisions.
+
+The HTML/CSS page is a portfolio preview. The native PBIX must be created and saved in Power BI Desktop.
