@@ -1,7 +1,10 @@
+// Starter measures for the repository's synthetic sample table: Data.
 Employee Count = DISTINCTCOUNT(Data[Employee_ID])
 Attrition Count = CALCULATE([Employee Count], Data[Attrition] = "Yes")
 Attrition Rate = DIVIDE([Attrition Count], [Employee Count], 0)
+Active Employees = [Employee Count] - [Attrition Count]
 Average Age = AVERAGE(Data[Age])
-Average Tenure (Years) = AVERAGE(Data[Years_At_Company])
+Average Tenure = AVERAGE(Data[Years_At_Company])
 Average Monthly Income = AVERAGE(Data[Monthly_Income])
 Average Job Satisfaction = AVERAGE(Data[Job_Satisfaction])
+// These measures match hr_employee_data.csv only. The IBM benchmark has different field names.
