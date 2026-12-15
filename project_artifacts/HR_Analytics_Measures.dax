@@ -1,0 +1,12 @@
+// Expected table: Employees; Attrition values: Yes / No
+Headcount = DISTINCTCOUNT(Employees[EmployeeNumber])
+Attrition Count = CALCULATE(DISTINCTCOUNT(Employees[EmployeeNumber]), Employees[Attrition] = "Yes")
+Attrition Rate = DIVIDE([Attrition Count], [Headcount], 0)
+Active Employees = [Headcount] - [Attrition Count]
+Average Tenure = AVERAGE(Employees[YearsAtCompany])
+Average Monthly Income = AVERAGE(Employees[MonthlyIncome])
+Average Job Satisfaction = AVERAGE(Employees[JobSatisfaction])
+
+// Pages: Overview, Department & Role, Employee Profile, Satisfaction.
+// Suggested slicers: Department, Gender, JobRole, OverTime.
+// Use only the public simulated sample; do not upload private employee data.
