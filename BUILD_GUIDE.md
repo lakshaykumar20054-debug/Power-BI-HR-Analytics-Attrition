@@ -1,17 +1,18 @@
-# Power BI HR Attrition — IBM sample
+# Power BI HR Attrition — IBM benchmark
 
 ## Dataset disclosure
-This project uses the IBM HR Analytics Employee Attrition & Performance sample, a fictional/simulated dataset for analytics practice. It is not actual employee records from a real company. State this clearly in the report and portfolio.
+Run `python prepare_data.py` to download the published IBM HR Analytics Employee Attrition & Performance benchmark to `data/WA_Fn-UseC_-HR-Employee-Attrition.csv`. It contains 1,470 fictional/simulated employee records and is not actual employee data from IBM or any employer. The tracked `hr_employee_data.csv` is a small synthetic demo template only.
 
 ## Model preparation
-Import the repository's HR CSV. Check the actual headers and data types before building visuals. Use one employee row per EmployeeNumber; confirm uniqueness. Treat Attrition as a categorical outcome, not a causal explanation.
+Import the downloaded CSV using `PowerQuery/TransformData.pq` after updating the local path. Name the table `Employees`; preserve original field names. Confirm EmployeeNumber is unique and Attrition is Yes/No.
 
-## Suggested measures (adapt names to the imported table)
-- Employee Count = DISTINCTCOUNT(HR[EmployeeNumber])
-- Attrition Count = CALCULATE([Employee Count], HR[Attrition] = "Yes")
-- Attrition Rate = DIVIDE([Attrition Count], [Employee Count])
-- Average Age = AVERAGE(HR[Age])
-- Average Monthly Income = AVERAGE(HR[MonthlyIncome])
+## Measures
+Use `measures.dax`:
+- Headcount = DISTINCTCOUNT(Employees[EmployeeNumber])
+- Attrition Count = CALCULATE([Headcount], Employees[Attrition] = "Yes")
+- Attrition Rate = DIVIDE([Attrition Count], [Headcount], 0)
+- Average Age = AVERAGE(Employees[Age])
+- Average Monthly Income = AVERAGE(Employees[MonthlyIncome])
 
 ## Pages
 Overview: headcount, attrition count/rate, average age and income.
@@ -19,4 +20,6 @@ Demographics: attrition by age band, gender and marital status.
 Job analysis: attrition by department, role, overtime and job satisfaction.
 Retention: tenure and years since promotion; avoid causal claims.
 
-**Delivery status:** Build and save the native .pbix in Power BI Desktop; verify all field names against the CSV first. Sample data is simulated.
+## Limitations
+The benchmark is simulated. It has no hire/exit dates, so do not invent monthly attrition trends. Income has no documented currency. Do not use it for real employment decisions.
+**Delivery status:** Starter files are committed. A native .pbix still must be assembled and visually tested in Power BI Desktop.
