@@ -1,0 +1,70 @@
+// HR Analytics & Employee Attrition — Power BI DAX
+// Import the 1,470-row benchmark as a table named Employees.
+// Attrition values are "Yes" and "No". No date-based trend measures are valid.
+
+Headcount =
+DISTINCTCOUNT ( Employees[EmployeeNumber] )
+
+Attrition Count =
+CALCULATE (
+    [Headcount],
+    REMOVEFILTERS ( Employees[Attrition] ),
+    Employees[Attrition] = "Yes"
+)
+
+Active Employees =
+[Headcount] - [Attrition Count]
+
+Attrition Rate =
+DIVIDE (
+    [Attrition Count],
+    CALCULATE ( [Headcount], REMOVEFILTERS ( Employees[Attrition] ) ),
+    0
+)
+
+Active Employee Rate =
+DIVIDE ( [Active Employees], [Headcount], 0 )
+
+Average Age =
+AVERAGE ( Employees[Age] )
+
+Average Tenure (Years) =
+AVERAGE ( Employees[YearsAtCompany] )
+
+Average Monthly Income =
+AVERAGE ( Employees[MonthlyIncome] )
+
+Average Job Satisfaction =
+AVERAGE ( Employees[JobSatisfaction] )
+
+Overtime Employees =
+CALCULATE ( [Headcount], Employees[OverTime] = "Yes" )
+
+Overtime Attrition Count =
+CALCULATE ( [Attrition Count], Employees[OverTime] = "Yes" )
+
+Overtime Attrition Rate =
+DIVIDE ( [Overtime Attrition Count], [Overtime Employees], 0 )
+
+Attrition Count - Department Context =
+CALCULATE ( [Attrition Count], REMOVEFILTERS ( Employees[Attrition] ) )
+
+// Calculated columns — create these from Modeling > New column.
+Age Band =
+SWITCH (
+    TRUE (),
+    Employees[Age] < 25, "18–24",
+    Employees[Age] < 35, "25–34",
+    Employees[Age] < 45, "35–44",
+    Employees[Age] < 55, "45–54",
+    "55+"
+)
+
+Tenure Band =
+SWITCH (
+    TRUE (),
+    Employees[YearsAtCompany] < 2, "0–1 years",
+    Employees[YearsAtCompany] < 5, "2–4 years",
+    Employees[YearsAtCompany] < 10, "5–9 years",
+    "10+ years"
+)
