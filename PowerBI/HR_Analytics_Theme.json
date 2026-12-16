@@ -1,0 +1,58 @@
+{
+  "name": "HR Analytics — Executive Navy & Teal",
+  "dataColors": [
+    "#19B5A5",
+    "#F26B6B",
+    "#4C8BF5",
+    "#F4B942",
+    "#8B6FE8",
+    "#38BDF8",
+    "#94A3B8",
+    "#E879A8"
+  ],
+  "background": "#F4F7FB",
+  "foreground": "#172B4D",
+  "tableAccent": "#19B5A5",
+  "visualStyles": {
+    "*": {
+      "*": [
+        {
+          "title": [
+            {
+              "show": true,
+              "fontColor": {
+                "solid": {
+                  "color": "#172B4D"
+                }
+              },
+              "fontSize": 12,
+              "fontFamily": "Aptos"
+            }
+          ],
+          "background": [
+            {
+              "show": true,
+              "color": {
+                "solid": {
+                  "color": "#FFFFFF"
+                }
+              },
+              "transparency": 0
+            }
+          ],
+          "border": [
+            {
+              "show": true,
+              "color": {
+                "solid": {
+                  "color": "#E3EAF2"
+                }
+              },
+              "radius": 8
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
